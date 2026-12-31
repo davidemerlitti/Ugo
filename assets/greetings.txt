@@ -1,0 +1,4 @@
+ciao
+salve
+buongiorno
+buonasera

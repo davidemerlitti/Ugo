@@ -1,0 +1,25 @@
+#forma tipo attributi
+sono v essere 1 s
+sei v essere 2 s
+sei s numero
+sono v essere 3 p
+è v essere 3 s
+siamo v essere 1 p
+fa v fare 3 s
+fa s nota_musicale
+fai v fare 2 s
+faccio v fare 1 s
+un a i m
+uno a i m
+una a i f
+un' a i f
+il a d m
+lo a d m
+la a d f
+l' a d f
+i a d m
+gli a d m
+le a d f
+Dio s m
+casa s f
+albero s m

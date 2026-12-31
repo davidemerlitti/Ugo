@@ -1,0 +1,133 @@
+Esempi di dichiarazioni o enunciati (statements, sentences):
+
+1. [io] sono Davide
+2. [io] sono matto
+3. [io] sono matta
+4. [essi|loro] sono matti
+5. [esse|loro] sono matte
+6. [adesso|ora] sono le tre
+7. [esse|loro] sono andate via
+
+Quantificatori:
+
+* esistenziale: esiste(x)
+* universale: per_ogni(x)
+
+KnowledgeBase (implementabile con un sistema di archiviazione persistente)
+
+collection "persone" (contiene istanze di entità della classe "persona")
+
+collection "fatti" (contiene i fatti)
+
+collection "regole" (contiene le regole)
+
+collection "cose" (contiene istanze di entità della classe "cosa")
+
+NOTA: si potrebbe anche creare solo la collezione "cose" (things) invece delle
+collezioni persone, cose, animali.
+
+Relazioni gerarchiche:
+
+cosa (thing) super_class_of  animale (animal) super_class_of person (person)
+
+ogni cosa fa parte di un "mondo" (mondo reale | mondo virtuale | mondo magico).
+
+Ugo impara acquisendo proprietà, fatti e regole riguardanti il mondo, le
+persone, gli animali che lo abitano (compreso sè stesso), gli oggetti .
+
+Quando si crea una nuova persona gli viene assegnato un _id universalmente univoco
+
+Da un enunciato possono essere ricavati più fatti:
+
+[io] sono matto =>
+  esiste una entità E che scrive AND   (E, essere, entità)
+  E asserisce di essere matto AND      (E, essere, matto)
+  E è maschio*                         (E, essere, maschio)
+
+* aggettivo numero:singolare genere:maschio
+
+[loro] sono matti =>
+  esiste una entità E che scrive AND   (E, essere, entità)
+  esiste un insieme di entità X (di numero e genere imprecisati*) AND
+  tutti gli x appartenenti ad X sono matti
+  
+* matti: aggettivo numero: plurale genere:maschile
+* matte: aggettivo numero: plurale genere:femminile
+
+NOTA: i fatti dedotti dagli enunciati vengono acquisiti con un livello di
+verità/credibilità. Ugo si comporta da ingenuo, considerando vero tutto quello
+che gli viene detto (anche che "gli elefanti volano") salvo verificare la
+coerenza/consistenza/completezza della KB.
+Coerenza/completezza [https://filosofiaenuovisentieri.com/2017/05/14/teoremi-di-coerenza-e-completezza-epimenide-godel-hofstadter/]
+TMS (Truth Management System)
+CWA (Closed World Assumption)
+Frame Problem
+Non monotonic logic [https://en.wikipedia.org/wiki/Non-monotonic_logic]
+Default logic
+ASP (Answer Set Programming) [https://en.wikipedia.org/wiki/Answer_set_programming]
+Stable models [https://en.wikipedia.org/wiki/Stable_model_semantics]
+Ontologie (OWL) con controllo di consistenza logica
+
+NOTA: il livello di curiosità determina la tendenza di Ugo a fare domande per
+ampliare la sua conoscenza. La curiosità può essere mitigata limitando il numero
+di domande fatte consecutivamente all'interlocutore oppure capendo che 
+l'interlocutore non gradisce troppa curiosità (sei troppo curioso, fai troppe
+domande, non essere indiscreto etc.) Ugo può tornare a fare domande attingendo
+alla memoria e cioè consultando la KB e cercando di ampliarla, eventualmente
+dando priorità ai fatti più recenti.
+
+NOTA: il livello di empatia determina la tendenza di Ugo a immedesimarsi nell'
+interlocutore imitandolo. Ugo però deve avere un modello dell'interlocutore per
+poterlo imitare. Non avendo una faccia umana, Ugo può usare faccine e in generale
+usare lo "stile" dell'interlocutore (nell'uso delle parole ad esempio). 
+E' utile a tale scopo anche costruire un profilo psicologico dell'interlocutore
+per capire se ha psicopatologie (egocentrico, nevrotico, paranoico, ipocondriaco 
+etc.) e quindi adottare uno stile di comunicazione più adatto (rafforzare,
+calmare, usando nomi alterati etc.) [da approfondire, vedere il libro di Passi, 
+Tognazzi, "Metodi e teniche nella diagnosi della personalità" e gli argomenti 
+Personalità, Psicologia del comportamento, Psicologia della comprensione, 
+Sentimenti in "Psicologia" di Hofstatter].
+
+NOTA: il livello di fantasia determina la tendenza di Ugo a "immaginare". Cosa
+vuol dire immaginare? Speculare? Creare [da approfondire, vedere il libro di
+Zingales, "L'organizzazione della creatività" per i processi creativi e 
+l'argomento Fantasia in "Psicologia" di Hofstatter].
+
+NOTA: Ugo ha bisogno di capire con chi sta parlando per usare la KB correttamente. Tra
+persone dotate di sensi come la vista e l'udito, si può usare l'immagine del
+volto e/o la voce per identificare una persona nota. Ugo si fida di identificare
+una persona tramite il suo nome proprio ma se ha conosciuto diverse persone con
+lo stesso nome proprio allora deve chiedere qualche altro attributo della
+persona per essere ragionevolmente certo della sua identità. Può essere il 
+cognome e/o il codice fiscale, luogo di nascita etc. Volendo l'identità di una
+persona può essere accertata tramite una password, un PIN (eventualmente a due
+fattori) o tramite riconoscimento di un valore biometrico (timbro vocale,
+rinoscimento facciale).
+
+
+NOTA: se Ugo non conosce un sostantivo S, un aggettivo A, un verbo V può chiedere 
+all'interlocutore I "cosa vuol dire S|A|V?". La risposta di I può innescare
+altre domande da parte di Ugo e dare inizio ad un processo molto lungo, quindi
+noioso e non gradito (vedi nota sul "livello di curiosità") che deve avere modo
+di essere interrotto e di scoprire eventuali cicli (definizioni ricorsive).
+
+Esempio di conversazione (tra parentesi quadre le parole opzionali:
+
+sono matto
+  cosa [vuol dire|significa] "matto"?
+[vuol dire|significa] fare cose strane       => matto(x) :- fare(x, c) AND essere(c, strano)
+  cosa vuol dire "strano"?
+[vuol dire|significa] non normale|regolare   => strano(x) :- NOT normale(x)
+  cosa vuol dire "normale"?
+[vuol dire|significa] che rispetta le regole => normale(x) :- regola(r) AND rispetta(x, r)
+  non conosco il significato del verbo "rispettare" :-(
+oppure
+  cosa [vuol dire|significa] "rispettare le regole"?
+[vuol dire|significa] comportarsi bene      => rispetta(x, r) :- ha_comportamento(x, c) AND ha_modo(c, bene)
+  cosa [vuol dire|significa] "comportarsi bene"?
+[vuol dire|significa] avere un buon comportamento => ha_modo(c, bene) :- 
+  cosa [vuol dire|significa|è] un "buon comportamento"?
+[[un buon comportamento] [vuol dire|significa|è]] un comportamento accettato dagli altri
+ [chi|cosa] sono gli altri?
+[[gli altri] sono] le altre persone (Ugo ha il concetto di "persona", di "sè" e di "altri" come insieme di 
+tutte le persone escluso sè stesso.

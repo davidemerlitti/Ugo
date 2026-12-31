@@ -1,0 +1,16 @@
+{
+    "name": "informatica-umanistica/ugo",
+    "description": "Description of project Ugo.",
+    "authors": [
+        {
+            "name": "Davide Merlitti",
+            "email": "d.merlitti@informaticaumanistica.com"
+        }
+    ],
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Merlitti\\Ugo\\": "src"
+        }
+    }
+}

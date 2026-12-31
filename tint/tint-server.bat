@@ -1,0 +1,1 @@
+java -cp "lib/*" eu.fbk.dh.tint.runner.TintServer
